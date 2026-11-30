@@ -91,3 +91,17 @@ button:disabled {
   color: var(--red);
   font-size: 14px;
 }
+
+
+.screen.top { align-items: flex-start; }
+.phone { width: 100%; max-width: 420px; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.name { margin: 0; color: var(--navy); font-size: 24px; }
+.small { font-size: 13px; margin: 0; }
+.section { font-size: 16px; margin: 0 0 12px; }
+.wallet { background: var(--navy); color: #fff; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.wallet .light { color: rgba(255, 255, 255, 0.7); margin: 0; }
+.balance { font-size: 32px; font-weight: 700; margin: 8px 0; }
+.actions { display: flex; gap: 8px; margin-top: 16px; }
+.chip { width: auto; margin: 0; padding: 8px 14px; font-size: 13px; background: rgba(255, 255, 255, 0.15); border-radius: 999px; }
+.link { width: auto; margin: 0; padding: 8px; background: none; color: var(--teal); font-size: 14px; }

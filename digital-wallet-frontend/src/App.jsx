@@ -1,9 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import Login from './pages/Login.jsx'
-
-function Home() {
-  return <h1>Home</h1>
-}
+import Home from './pages/Home.jsx'
 
 export default function App() {
   return (

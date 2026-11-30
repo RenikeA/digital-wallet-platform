@@ -1,3 +1,5 @@
+const AUTH_URL = 'http://localhost:8081/api/v1/auth';
+
 export async function login(email, password) {
   const response = await fetch(`${AUTH_URL}/login`, {
     method: 'POST',
@@ -16,4 +18,28 @@ export async function login(email, password) {
   localStorage.setItem('displayName', name.charAt(0).toUpperCase() + name.slice(1));
 
   return data;
+}
+
+const WALLET_URL = 'http://localhost:8082/api/v1/wallets';
+
+function authHeaders() {
+  return {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${localStorage.getItem('accessToken')}`,
+  };
+}
+
+export async function getMyWallets() {
+  const response = await fetch(WALLET_URL, { headers: authHeaders() });
+  if (response.status === 401) {
+    throw new Error('SESSION_EXPIRED');
+  }
+  if (!response.ok) {
+    throw new Error('Could not load your wallets');
+  }
+  return response.json();
+}
+
+export function logout() {
+  localStorage.removeItem('accessToken');
 }

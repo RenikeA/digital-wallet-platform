@@ -105,3 +105,10 @@ button:disabled {
 .actions { display: flex; gap: 8px; margin-top: 16px; }
 .chip { width: auto; margin: 0; padding: 8px 14px; font-size: 13px; background: rgba(255, 255, 255, 0.15); border-radius: 999px; }
 .link { width: auto; margin: 0; padding: 8px; background: none; color: var(--teal); font-size: 14px; }
+.screen.top { align-items: flex-start; min-height: auto; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 24px; background: #fff; border-bottom: 1px solid #E6EBF2; }
+.logo { font-weight: 700; color: var(--navy); }
+.password-field { position: relative; }
+.password-field input { padding-right: 44px; }
+.eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: auto; margin: 0; padding: 6px; background: none; color: var(--muted); }
+.outline { background: none; color: var(--navy); border: 1.5px solid var(--navy); margin-top: 8px; }

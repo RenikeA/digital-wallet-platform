@@ -43,3 +43,18 @@ export async function getMyWallets() {
 export function logout() {
   localStorage.removeItem('accessToken');
 }
+
+export async function createWallet(currency) {
+  const response = await fetch(WALLET_URL, {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ currency }),
+  });
+  if (response.status === 401) {
+    throw new Error('SESSION_EXPIRED');
+  }
+  if (!response.ok) {
+    throw new Error('Could not create the wallet');
+  }
+  return response.json();
+}

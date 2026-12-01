@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { login } from '../api.js'
+import PasswordInput from '../components/PasswordInput.jsx'
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -44,12 +45,10 @@ export default function Login() {
           />
 
           <label htmlFor="password">Password</label>
-          <input
+         <PasswordInput
             id="password"
-            type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            required
           />
 
           {error && <p className="error">{error}</p>}

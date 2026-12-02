@@ -81,3 +81,26 @@ export async function deposit(walletId, amount, idempotencyKey) {
   }
   return response.json();
 }
+
+export async function withdraw(walletId, amount, idempotencyKey) {
+  const response = await fetch(`${WALLET_URL}/withdraw`, {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ walletId, amount, idempotencyKey }),
+  });
+
+  if (response.status === 401) {
+    throw new Error('SESSION_EXPIRED');
+  }
+  if (!response.ok) {
+    let message = 'Withdrawal failed';
+    try {
+      const data = await response.json();
+      if (data.message) message = data.message;
+    } catch {
+      // no readable message from the server, keep the default
+    }
+    throw new Error(message);
+  }
+  return response.json();
+}

@@ -86,16 +86,18 @@ export default function Home() {
             <div className="wallet" key={w.id}>
               <p className="small light">{w.currency} wallet</p>
               <p className="balance">{money(w.balance, w.currency)}</p>
-              <p className="small light">{w.id.slice(0, 8)}... · {w.status}</p>
+              {w.status !== 'ACTIVE' && (
+                <p className="small status">{w.status}</p>
+              )}
               <div className="actions">
-                <button className="chip" disabled>Add money</button>
+                <button className="chip" onClick={() => navigate(`/wallets/${w.id}/add-money`)}>Add money</button>
                 <button className="chip" disabled>Send</button>
                 <button className="chip" disabled>Withdraw</button>
               </div>
             </div>
           ))}
 
-            {!loading && !error && wallets.length === 0 && (
+          {!loading && !error && wallets.length === 0 && (
             <button className="outline" onClick={handleCreateWallet}>
               + Create your NGN wallet
             </button>

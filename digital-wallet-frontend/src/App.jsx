@@ -3,6 +3,7 @@ import Login from './pages/Login.jsx'
 import Home from './pages/Home.jsx'
 import AddMoney from './pages/AddMoney.jsx'
 import Withdraw from './pages/Withdraw.jsx'
+import Send from './pages/Send.jsx'
 
 export default function App() {
   return (
@@ -11,6 +12,7 @@ export default function App() {
       <Route path="/home" element={<Home />} />
       <Route path="/wallets/:id/add-money" element={<AddMoney />} />
       <Route path="/wallets/:id/withdraw" element={<Withdraw />} />
+      <Route path="/wallets/:id/send" element={<Send />} />
     </Routes>
   )
 }

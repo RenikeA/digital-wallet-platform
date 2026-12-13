@@ -9,7 +9,7 @@ export default function Login() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
-  const savedName = localStorage.getItem('displayName')
+  
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -28,10 +28,8 @@ export default function Login() {
   return (
     <div className="screen">
       <div className="card">
-        <h1 className="brand">
-          {savedName ? `Welcome back, ${savedName}` : 'Welcome back'}
-        </h1>
-        <p className="muted">Log in to continue</p>
+        <h1 className="brand">Welcome back</h1>
+        <p className="muted">Log in to your account</p>
 
         <form onSubmit={handleSubmit}>
           <label htmlFor="email">Email</label>

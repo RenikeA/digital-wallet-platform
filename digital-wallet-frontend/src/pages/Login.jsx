@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { login } from '../api.js'
 import PasswordInput from '../components/PasswordInput.jsx'
 
@@ -28,7 +28,7 @@ export default function Login() {
   return (
     <div className="screen">
       <div className="card">
-               <h1 className="brand">
+        <h1 className="brand">
           {savedName ? `Welcome back, ${savedName}` : 'Welcome back'}
         </h1>
         <p className="muted">Log in to continue</p>
@@ -45,7 +45,7 @@ export default function Login() {
           />
 
           <label htmlFor="password">Password</label>
-         <PasswordInput
+          <PasswordInput
             id="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -57,6 +57,10 @@ export default function Login() {
             {loading ? 'Logging in...' : 'Log in'}
           </button>
         </form>
+
+        <p className="switch">
+          New here? <Link to="/signup">Sign up</Link>
+        </p>
       </div>
     </div>
   )

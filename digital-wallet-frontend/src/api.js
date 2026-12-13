@@ -127,3 +127,24 @@ export async function transfer(sourceWalletId, destinationWalletId, amount, idem
   }
   return response.json();
 }
+
+export async function register(email, password) {
+  const response = await fetch(`${AUTH_URL}/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  });
+
+  if (!response.ok) {
+    let message = 'Could not create your account';
+    try {
+      const data = await response.json();
+      if (data.message) message = data.message;
+    } catch {
+      // no readable message from the server, keep the default
+    }
+    throw new Error(message);
+  }
+
+  return response.json();
+}

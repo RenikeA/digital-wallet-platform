@@ -129,3 +129,5 @@ select { width: 100%; padding: 12px; border: 1px solid #D5DCE6; border-radius: 8
 .row-amount p { margin: 0; }
 .in { color: var(--green); font-weight: 700; }
 .out { color: var(--red); font-weight: 700; }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.topbar + .screen { min-height: calc(100vh - 49px); }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getTransactions, logout } from '../api.js'
+import TopBar from '../components/TopBar.jsx'
 
 function money(amount) {
   return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(amount)
@@ -69,7 +70,9 @@ export default function Activity() {
     }
   }
 
-  return (
+    return (
+    <>
+      <TopBar />
     <div className="screen top">
       <div className="phone">
         <Link to="/home" className="back">← Back</Link>
@@ -113,5 +116,6 @@ export default function Activity() {
         )}
       </div>
     </div>
+    </>
   )
 }

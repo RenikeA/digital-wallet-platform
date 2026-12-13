@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { deposit, logout } from '../api.js'
+import TopBar from '../components/TopBar.jsx'
 
 export default function AddMoney() {
   const { id } = useParams()
@@ -32,7 +33,7 @@ export default function AddMoney() {
     } catch (err) {
       if (err.message === 'SESSION_EXPIRED') {
         logout()
-        navigate('/')
+        navigate('/') 
       } else {
         setError(err.message)
       }
@@ -42,6 +43,8 @@ export default function AddMoney() {
   }
 
   return (
+    <>
+      <TopBar />
     <div className="screen">
       <div className="card">
         <Link to="/home" className="back">← Back</Link>
@@ -69,5 +72,6 @@ export default function AddMoney() {
         </form>
       </div>
     </div>
+  </>
   )
 }

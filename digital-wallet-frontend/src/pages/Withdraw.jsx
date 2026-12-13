@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { withdraw, logout } from '../api.js'
+import TopBar from '../components/TopBar.jsx'
 
 export default function Withdraw() {
   const { id } = useParams()
@@ -41,7 +42,9 @@ export default function Withdraw() {
     }
   }
 
-  return (
+   return (
+    <>
+      <TopBar />
     <div className="screen">
       <div className="card">
         <Link to="/home" className="back">← Back</Link>
@@ -69,5 +72,6 @@ export default function Withdraw() {
         </form>
       </div>
     </div>
+     </>
   )
 }

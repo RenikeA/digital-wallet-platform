@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getMyWallets, createWallet, logout } from '../api.js'
+import TopBar from '../components/TopBar.jsx'
+
 
 function money(amount, currency) {
   return new Intl.NumberFormat('en-NG', { style: 'currency', currency }).format(amount)
@@ -38,10 +40,10 @@ export default function Home() {
       .finally(() => setLoading(false))
   }, [navigate])
 
-  function handleLogout() {
-    logout()
-    navigate('/')
-  }
+  // function handleLogout() {
+  //   logout()
+  //   navigate('/')
+  // }
 
   async function handleCreateWallet() {
     setError('')
@@ -59,11 +61,8 @@ export default function Home() {
   }
 
   return (
-    <>
-      <nav className="topbar">
-        <span className="logo">Digital Wallet</span>
-        <button className="link" onClick={handleLogout}>Log out</button>
-      </nav>
+     <>
+          <TopBar />
 
       <div className="screen top">
         <div className="phone">

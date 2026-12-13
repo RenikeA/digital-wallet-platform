@@ -91,8 +91,9 @@ export default function Home() {
               )}
               <div className="actions">
                 <button className="chip" onClick={() => navigate(`/wallets/${w.id}/add-money`)}>Add money</button>
-                                <button className="chip" onClick={() => navigate(`/wallets/${w.id}/send`)}>Send</button>
+                <button className="chip" onClick={() => navigate(`/wallets/${w.id}/send`)}>Send</button>
                 <button className="chip" onClick={() => navigate(`/wallets/${w.id}/withdraw`)}>Withdraw</button>
+                <button className="chip" onClick={() => navigate(`/wallets/${w.id}/activity`)}>Activity</button>
               </div>
             </div>
           ))}

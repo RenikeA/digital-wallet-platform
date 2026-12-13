@@ -116,3 +116,16 @@ button:disabled {
 .status { color: var(--amber); font-weight: 600; margin-top: 4px; }
 .switch { margin: 20px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
 .switch a { color: var(--teal); font-weight: 600; text-decoration: none; }
+.actions { flex-wrap: wrap; }
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
+.filters select { grid-column: 1 / -1; }
+select { width: 100%; padding: 12px; border: 1px solid #D5DCE6; border-radius: 8px; font-size: 14px; background: #fff; }
+.filters input { padding: 10px; font-size: 14px; }
+.activity { list-style: none; padding: 0; margin: 0 0 16px; background: #fff; border-radius: 12px; }
+.row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #EEF1F6; }
+.row:last-child { border-bottom: none; }
+.row-title { margin: 0 0 2px; font-weight: 600; }
+.row-amount { text-align: right; }
+.row-amount p { margin: 0; }
+.in { color: var(--green); font-weight: 700; }
+.out { color: var(--red); font-weight: 700; }

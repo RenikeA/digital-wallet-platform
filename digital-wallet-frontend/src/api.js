@@ -1,4 +1,5 @@
 const AUTH_URL = 'http://localhost:8081/api/v1/auth';
+const WALLET_URL = 'http://localhost:8082/api/v1/wallets';
 
 export async function login(email, password) {
   const response = await fetch(`${AUTH_URL}/login`, {
@@ -20,7 +21,26 @@ export async function login(email, password) {
   return data;
 }
 
-const WALLET_URL = 'http://localhost:8082/api/v1/wallets';
+export async function register(email, password) {
+  const response = await fetch(`${AUTH_URL}/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  });
+
+  if (!response.ok) {
+    let message = 'Could not create your account';
+    try {
+      const data = await response.json();
+      if (data.message) message = data.message;
+    } catch {
+      // no readable message from the server, keep the default
+    }
+    throw new Error(message);
+  }
+
+  return response.json();
+}
 
 function authHeaders() {
   return {
@@ -38,10 +58,6 @@ export async function getMyWallets() {
     throw new Error('Could not load your wallets');
   }
   return response.json();
-}
-
-export function logout() {
-  localStorage.removeItem('accessToken');
 }
 
 export async function createWallet(currency) {
@@ -128,23 +144,26 @@ export async function transfer(sourceWalletId, destinationWalletId, amount, idem
   return response.json();
 }
 
-export async function register(email, password) {
-  const response = await fetch(`${AUTH_URL}/register`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
+export async function getTransactions(walletId, { type, from, to, page = 0, size = 10 } = {}) {
+  const params = new URLSearchParams({ page, size });
+  if (type) params.set('type', type);
+  if (from) params.set('from', from);
+  if (to) params.set('to', to);
+
+  const response = await fetch(`${WALLET_URL}/${walletId}/transactions?${params}`, {
+    headers: authHeaders(),
   });
 
-  if (!response.ok) {
-    let message = 'Could not create your account';
-    try {
-      const data = await response.json();
-      if (data.message) message = data.message;
-    } catch {
-      // no readable message from the server, keep the default
-    }
-    throw new Error(message);
+  if (response.status === 401) {
+    throw new Error('SESSION_EXPIRED');
   }
-
+  if (!response.ok) {
+    throw new Error('Could not load your activity');
+  }
   return response.json();
+}
+
+export function logout() {
+  localStorage.removeItem('accessToken');
+  localStorage.removeItem('displayName');
 }

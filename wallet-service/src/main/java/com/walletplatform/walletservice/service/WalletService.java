@@ -39,6 +39,7 @@ public class WalletService {
     private final TransactionRepository transactionRepository;
     private final LedgerEntryRepository ledgerEntryRepository;
     private final WalletEventPublisher eventPublisher;
+    private final LimitChecker limitChecker;
 
     public Wallet createWallet(UUID callerId, CreateWalletRequest request) {
         Wallet wallet = Wallet.builder()
@@ -136,6 +137,7 @@ public class WalletService {
         if (wallet.getStatus() != WalletStatus.ACTIVE) {
             throw new WalletNotActiveException(wallet.getStatus());
         }
+            limitChecker.check(wallet, request.getAmount());
 
         if (wallet.getBalance().compareTo(request.getAmount()) < 0) {
             throw new InsufficientFundsException(wallet.getBalance(), request.getAmount());
@@ -218,6 +220,8 @@ public class WalletService {
         if (!sourceWallet.getCurrency().equals(destinationWallet.getCurrency())) {
             throw new CurrencyMismatchException(sourceWallet.getCurrency(), destinationWallet.getCurrency());
         }
+
+           limitChecker.check(sourceWallet, request.getAmount());
 
         if (sourceWallet.getBalance().compareTo(request.getAmount()) < 0) {
             throw new InsufficientFundsException(sourceWallet.getBalance(), request.getAmount());

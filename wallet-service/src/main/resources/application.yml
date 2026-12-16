@@ -36,3 +36,9 @@ logging:
         orm:
           jdbc:
             bind: TRACE
+
+
+wallet:
+  limits:
+    per-transaction: 100000
+    daily: 300000

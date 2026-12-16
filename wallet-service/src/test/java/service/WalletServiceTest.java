@@ -11,6 +11,7 @@ import com.walletplatform.walletservice.exception.CurrencyMismatchException;
 import com.walletplatform.walletservice.exception.InsufficientFundsException;
 import com.walletplatform.walletservice.exception.SameWalletTransferException;
 import com.walletplatform.walletservice.exception.WalletAccessDeniedException;
+import com.walletplatform.walletservice.service.LimitChecker;
 import com.walletplatform.walletservice.service.WalletService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -36,6 +37,7 @@ class WalletServiceTest {
     @Mock private TransactionRepository transactionRepository;
     @Mock private LedgerEntryRepository ledgerEntryRepository;
     @Mock private WalletEventPublisher eventPublisher;
+    @Mock private LimitChecker limitChecker;
 
     @InjectMocks private WalletService walletService;
 

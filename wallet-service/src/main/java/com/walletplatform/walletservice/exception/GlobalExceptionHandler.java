@@ -59,4 +59,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleWalletAccessDenied(WalletAccessDeniedException ex, HttpServletRequest request) {
         return build(HttpStatus.FORBIDDEN, ex.getMessage(), request);
     }
+
+    @ExceptionHandler(TransactionLimitExceededException.class)
+    public ResponseEntity<ApiError> handleTransactionLimit(TransactionLimitExceededException ex, HttpServletRequest request) {
+        return build(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage(), request);
+    }
 }

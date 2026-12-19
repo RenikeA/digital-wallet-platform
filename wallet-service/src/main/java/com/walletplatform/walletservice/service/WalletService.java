@@ -42,6 +42,13 @@ public class WalletService {
     private final LimitChecker limitChecker;
 
     public Wallet createWallet(UUID callerId, CreateWalletRequest request) {
+        Optional<Wallet> existing = walletRepository.findByUserId(callerId).stream()
+                .filter(w -> w.getCurrency().equals(request.getCurrency()))
+                .findFirst();
+        if (existing.isPresent()) {
+            return existing.get();
+        }
+
         Wallet wallet = Wallet.builder()
                 .id(UUID.randomUUID())
                 .userId(callerId)

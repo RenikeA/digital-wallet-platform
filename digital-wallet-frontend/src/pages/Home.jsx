@@ -19,6 +19,7 @@ export default function Home() {
   const [wallets, setWallets] = useState([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+    const [creating, setCreating] = useState(false)
   const navigate = useNavigate()
   const name = localStorage.getItem('displayName') || ''
 
@@ -45,8 +46,10 @@ export default function Home() {
   //   navigate('/')
   // }
 
-  async function handleCreateWallet() {
+    async function handleCreateWallet() {
+    if (creating) return
     setError('')
+    setCreating(true)
     try {
       const wallet = await createWallet('NGN')
       setWallets((current) => [...current, wallet])
@@ -57,6 +60,8 @@ export default function Home() {
       } else {
         setError(err.message)
       }
+    } finally {
+      setCreating(false)
     }
   }
 
@@ -99,7 +104,7 @@ export default function Home() {
 
           {!loading && !error && wallets.length === 0 && (
             <button className="outline" onClick={handleCreateWallet}>
-              + Create your NGN wallet
+               {creating ? 'Creating...' : '+ Create your NGN wallet'}
             </button>
           )}
         </div>

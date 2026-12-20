@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { deposit, logout } from '../api.js'
 import TopBar from '../components/TopBar.jsx'
+import AmountInput from '../components/AmountInput.jsx'
 
 export default function AddMoney() {
   const { id } = useParams()
@@ -11,8 +12,8 @@ export default function AddMoney() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  function handleAmountChange(e) {
-    setAmount(e.target.value)
+   function handleAmountChange(newAmount) {
+    setAmount(newAmount)
     setKey(crypto.randomUUID())
   }
 
@@ -52,17 +53,8 @@ export default function AddMoney() {
         <p className="muted">Demo only. No real money moves.</p>
 
         <form onSubmit={handleSubmit}>
-          <label htmlFor="amount">Amount (NGN)</label>
-          <input
-            id="amount"
-            type="number"
-            min="1"
-            step="0.01"
-            value={amount}
-            onChange={handleAmountChange}
-            placeholder="0.00"
-            required
-          />
+           <label htmlFor="amount">Amount (NGN)</label>
+          <AmountInput id="amount" value={amount} onChange={handleAmountChange} />
 
           {error && <p className="error">{error}</p>}
 

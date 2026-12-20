@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { transfer, logout } from '../api.js'
 import TopBar from '../components/TopBar.jsx'
+import AmountInput from '../components/AmountInput.jsx'
 
 export default function Send() {
   const { id } = useParams()
@@ -17,8 +18,8 @@ export default function Send() {
     setKey(crypto.randomUUID())
   }
 
-  function handleAmountChange(e) {
-    setAmount(e.target.value)
+ function handleAmountChange(newAmount) {
+    setAmount(newAmount)
     setKey(crypto.randomUUID())
   }
 
@@ -73,17 +74,9 @@ export default function Send() {
             required
           />
 
-          <label htmlFor="amount">Amount (NGN)</label>
-          <input
-            id="amount"
-            type="number"
-            min="1"
-            step="0.01"
-            value={amount}
-            onChange={handleAmountChange}
-            placeholder="0.00"
-            required
-          />
+        
+           <label htmlFor="amount">Amount (NGN)</label>
+          <AmountInput id="amount" value={amount} onChange={handleAmountChange} />
 
           {error && <p className="error">{error}</p>}
 
